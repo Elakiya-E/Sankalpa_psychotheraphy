@@ -1,35 +1,20 @@
 import Link from 'next/link';
 import { Heart, Users, Sparkles } from 'lucide-react';
-import { safeFetch } from '@/sanity/lib/client';
-import { homePageQuery, servicesQuery } from '@/sanity/lib/queries';
 
 export default async function Home() {
-  let homeData = null;
-  let services = [];
-
-  try {
-    const [fetchedHome, fetchedServices] = await Promise.all([
-      safeFetch(homePageQuery),
-      safeFetch(servicesQuery)
-    ]);
-    homeData = fetchedHome;
-    services = fetchedServices || [];
-  } catch (error) {
-    console.error("Home page data fetch failed:", error);
-  }
-
+  const services: any[] = [];
 
   // Fallback Content
   const content = {
-    heroTitlePrefix: homeData?.heroTitlePrefix || "Supporting Healing,",
-    heroTitleHighlight: homeData?.heroTitleHighlight || "Growth",
-    heroTitleSuffix: homeData?.heroTitleSuffix || "and Emotional Wellbeing",
-    heroSubtitle: homeData?.heroSubtitle || "A trust-centered sanctuary in Tamil Nadu, bridging modern clinical excellence with deeply intuitive, human-first emotional support.",
-    heroImage: homeData?.heroImage || "/images/hero.png",
-    ctaText: homeData?.ctaText || "Begin Consultation",
-    secondaryCtaText: homeData?.secondaryCtaText || "Explore Modalities",
-    introTitle: homeData?.introTitle || "Our Core Pillars",
-    showcaseTitle: homeData?.showcaseTitle || "We believe therapy is an art of listening to the unspoken.",
+    heroTitlePrefix: "Supporting Healing,",
+    heroTitleHighlight: "Growth",
+    heroTitleSuffix: "and Emotional Wellbeing",
+    heroSubtitle: "Helping you cultivate resilience, deepen self-understanding, and create meaningful change through compassionate, evidence-based therapy.",
+    heroImage: "/images/hero.png",
+    ctaText: "Begin Consultation",
+    secondaryCtaText: "Explore Modalities",
+    introTitle: "Our Core Pillars",
+    showcaseTitle: "We believe therapy is an art of listening to the unspoken.",
   };
 
   return (
@@ -211,21 +196,23 @@ export default async function Home() {
               <span className="section-tag">{content.introTitle}</span>
               <div style={{ marginTop: '3rem' }}>
                 {[
-                  { title: 'Confidentiality', text: 'A secure vault for your innermost thoughts and vulnerabilities.' },
-                  { title: 'Compassion', text: 'Radiating warmth and zero-judgment empathy in every interaction.' },
-                  { title: 'Competence', text: 'Evidence-based clinical rigor meeting deep therapeutic intuition.' }
+                  { title: 'Confidentiality' },
+                  { title: 'Compassion' },
+                  { title: 'Competence' }
                 ].map((pillar, i) => (
                   <div key={i} style={{
-                    marginBottom: '3rem',
-                    paddingLeft: '2rem',
-                    borderLeft: '2px solid var(--eucalyptus-green)',
+                    marginBottom: '1.5rem',
                     backgroundColor: 'var(--surface-cream)',
-                    padding: '1.5rem 2rem',
+                    paddingTop: '1.5rem',
+                    paddingBottom: '1.5rem',
+                    paddingLeft: '2rem',
+                    paddingRight: '2rem',
                     borderRadius: 'var(--radius-md)',
+                    borderLeft: '4px solid var(--eucalyptus-green)',
+                    textAlign: 'center',
                     transition: 'all 0.3s ease'
                   }}>
-                    <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--eucalyptus-green)' }}>0{i + 1}. {pillar.title}</h3>
-                    <p style={{ fontSize: '1rem', color: '#444', margin: 0 }}>{pillar.text}</p>
+                    <h3 style={{ fontSize: '1.75rem', margin: 0, color: 'var(--eucalyptus-green)', fontWeight: 600 }}>0{i + 1}. {pillar.title}</h3>
                   </div>
                 ))}
               </div>

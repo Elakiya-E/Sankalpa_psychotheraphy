@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight, Calendar, Clock, BookOpen } from 'lucide-react';
-import { safeFetch } from '@/sanity/lib/client';
-import { blogPostsQuery } from '@/sanity/lib/queries';
 import { formatPublishDate } from '@/lib/blog';
 import ClientBlogPage from './ClientBlogPage';
+import { prisma } from '@/lib/prisma';
 
 const RESOURCES = [
     {
@@ -20,7 +19,8 @@ const RESOURCES = [
         desc: "Simple grounding techniques to help reduce anxiety, manage overwhelming emotions, and reconnect with the present moment.",
         buttonText: "Download Worksheet",
         comingSoon: false,
-        downloadLink: "/resources/grounding-techniques-standard-english.pdf"
+        comingSoonText: "Coming Soon",
+        downloadLink: "/resources/grounding-exercises-anxiety-standard-english.pdf"
     },
     {
         icon: 'FileText',
@@ -46,11 +46,12 @@ const RESOURCES = [
         comingSoon: true
     },
     {
-        icon: 'BookOpen',
-        title: "Mental Health Resources",
-        desc: "A curated collection of trusted mental health resources, crisis supports, and recommended reading.",
-        buttonText: "Coming Soon",
-        comingSoon: true
+        icon: 'Link',
+        title: "Crisis Resources",
+        desc: "A list of resources for when you are in immediate crisis and need support.",
+        buttonText: "View Resources",
+        comingSoon: false,
+        isCrisis: true
     }
 ];
 
@@ -61,25 +62,44 @@ const SELF_REFLECTION_PROMPTS = [
     "What do I need to stop doing and start doing?",
     "What do I need to let go of from the past?",
     "Do I love myself? What do I need to do to unconditionally love myself?",
-    "What does success mean to me?",
-    "What do I really want in life? Not what my family, friends, or society think I should want—what do I want?",
-    "What are my top three strengths?",
-    "What are three things I can improve on?",
-    "I am proud of myself for ______.",
+    "What does \"success\" mean to me?",
+    "What do I really want in life? Not what my family, friends, or society think I should want… What do I want?",
+    "What are my top three strengths? What are three things I can improve on?",
+    "I am proud of myself for ___.",
     "What do I have now that I dreamed of having years ago?",
     "Am I holding onto something that is hurting me more than helping?",
     "When someone gives me a compliment, do I say \"thank you\" or refuse it? If I refuse it, where did I learn that from?",
     "Do I believe I am beautiful and worthy of love? If not, where did I learn that from?",
     "If someone tries to give me money or buy me a meal, do I accept or refuse? If I have trouble accepting money, where did that come from?",
     "What do I believe to be true about myself? Is it hurting or helping me?",
-    "A cluttered or messy environment can represent a cluttered mind. What is one thing I can do right now to make my environment cleaner or more organized?",
+    "A cluttered or messy environment can represent a cluttered mind. What is one thing I can do right now to make my environment cleaner/more organized?",
     "What is one thing I can do today to get closer to my goal?",
     "Who or what is stopping me from doing what I want to do? Do I need them in my life? How can I change my environment or my mindset to move past them and their influence?",
-    "What do I want my life to look like in five or ten years?"
+    "What do I want my life to look like in five or ten years?",
 ];
 
 export default async function BlogPageContent() {
-    const posts = await safeFetch(blogPostsQuery);
+    let posts: any[] = [];
+    try {
+        const dbPosts = await prisma.blog.findMany({
+            where: { status: 'PUBLISHED' },
+            orderBy: { publishedAt: 'desc' }
+        });
+        posts = dbPosts.map(p => ({
+            _id: p.id,
+            title: p.title,
+            slug: p.slug,
+            excerpt: p.excerpt,
+            author: p.author,
+            publishedAt: p.publishedAt.toISOString().split('T')[0],
+            readingTime: p.readingTime,
+            featured: p.featured,
+            mainImage: p.mainImage || undefined,
+            categories: p.categories,
+        }));
+    } catch (e) {
+        posts = [];
+    }
 
     return (
         <>
@@ -127,10 +147,10 @@ export default async function BlogPageContent() {
                             <BookOpen size={64} color="#7D9182" />
                             <h2 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontSize: '1.75rem' }}>Blog Posts Coming Soon</h2>
                             <p style={{ color: '#6B7280', fontSize: '1rem', maxWidth: '600px' }}>
-                                New articles on mental health, emotional wellbeing, relationships, trauma recovery, mindfulness, and personal growth will be published here soon.
+                                We are preparing thoughtful articles on mental health, emotional well-being, relationships, personal growth, and self-care.
                             </p>
                             <p style={{ color: '#6B7280', fontSize: '0.9rem', marginTop: '1rem' }}>
-                                Check back soon for new resources.
+                                Please check back soon for new insights and resources.
                             </p>
                         </div>
                     ) : (

@@ -241,24 +241,36 @@ export default function AboutPage() {
               {/* ── Quote Card ── */}
               <div style={{
                 position: 'relative',
-                padding: '2rem 2.5rem',
+                padding: '2.25rem 2.75rem',
                 marginBottom: '3rem',
-                backgroundColor: 'var(--surface-sand)',
+                backgroundColor: 'var(--surface-cream)',
                 borderRadius: 'var(--radius-lg)',
-                borderLeft: '4px solid var(--warm-terracotta)',
-                boxShadow: '0 8px 25px -8px rgba(0,0,0,0.06)',
+                borderTopWidth: '1px',
+                borderTopStyle: 'solid',
+                borderTopColor: 'rgba(220, 205, 184, 0.5)',
+                borderRightWidth: '1px',
+                borderRightStyle: 'solid',
+                borderRightColor: 'rgba(220, 205, 184, 0.5)',
+                borderBottomWidth: '1px',
+                borderBottomStyle: 'solid',
+                borderBottomColor: 'rgba(220, 205, 184, 0.5)',
+                borderLeftWidth: '5px',
+                borderLeftStyle: 'solid',
+                borderLeftColor: 'var(--warm-terracotta)',
+                boxShadow: '0 12px 35px -10px rgba(192, 143, 106, 0.25), 0 4px 15px rgba(0,0,0,0.05)',
               }}>
                 <div className="organic-shape" style={{
                   position: 'absolute', top: '-10px', right: '-10px',
-                  width: '80px', height: '80px',
-                  background: 'var(--warm-terracotta)', opacity: 0.08,
-                  filter: 'blur(10px)',
+                  width: '90px', height: '90px',
+                  background: 'var(--warm-terracotta)', opacity: 0.15,
+                  filter: 'blur(12px)',
                 }} />
                 <p style={{
                   fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(1.1rem, 2vw, 1.35rem)',
+                  fontSize: 'clamp(1.25rem, 2.3vw, 1.55rem)',
                   fontStyle: 'italic',
-                  color: 'var(--warm-terracotta)',
+                  fontWeight: 600,
+                  color: 'var(--soft-charcoal)',
                   lineHeight: 1.6,
                   margin: 0,
                   position: 'relative', zIndex: 1,
@@ -281,7 +293,7 @@ export default function AboutPage() {
                 </h3>
 
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '1rem', lineHeight: 1.8, color: 'var(--soft-charcoal)', marginBottom: '1rem' }}>
-                  Have you ever felt like parts of your identity are misunderstood, or completely unseen in the therapy room?
+                  Have you ever felt like parts of your identity are misunderstood or completely unseen?
                 </p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '1rem', lineHeight: 1.8, color: 'var(--soft-charcoal)', marginBottom: '1rem' }}>
                   I believe that healing begins when we feel seen, safe, and accepted for who we truly are.

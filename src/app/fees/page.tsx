@@ -1,25 +1,7 @@
 import Link from 'next/link';
 import { CreditCard, CalendarX, Info, User, Users, HeartHandshake, Sparkles, Clock } from 'lucide-react';
-import { safeFetch } from '@/sanity/lib/client';
-import { feesPageQuery } from '@/sanity/lib/queries';
-import { PortableText } from '@portabletext/react';
-
-const portableTextComponents = {
-    block: {
-        normal: ({ children }: any) => <p className="mb-4">{children}</p>,
-        strong: ({ children }: any) => <strong>{children}</strong>,
-    }
-};
 
 export default async function FeesPage() {
-    let data = null;
-    try {
-        data = await safeFetch(feesPageQuery);
-    } catch (error) {
-        console.error("Fees fetch failed:", error);
-    }
-
-
     type FeeItem = {
         id: string;
         title: string;
@@ -77,8 +59,8 @@ export default async function FeesPage() {
         }
     ];
 
-    const fees: FeeItem[] = data?.feeStructures || fallbackFees;
-    const paymentMethods = data?.paymentMethods || [
+    const fees: FeeItem[] = fallbackFees;
+    const paymentMethods = [
         "UPI & Bank Transfer (Preferred)",
         "Debit & Credit Cards",
         "Digital Wallets"

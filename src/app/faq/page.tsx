@@ -1,14 +1,7 @@
 import { ChevronDown, Info } from 'lucide-react';
-import { safeFetch } from '@/sanity/lib/client';
-import { faqsQuery } from '@/sanity/lib/queries';
 
 export default async function FAQPage() {
-    let cmsFaqs = [];
-    try {
-        cmsFaqs = await safeFetch(faqsQuery);
-    } catch (error) {
-        console.error("FAQ fetch failed:", error);
-    }
+    const cmsFaqs: any[] = [];
 
     const fallbackFaqs = [
         {
@@ -54,7 +47,7 @@ export default async function FAQPage() {
         {
             _id: '10',
             question: "How soon will I hear back from you after reaching out?",
-            answer: "Thank you for reaching out. I will get back to you within 48–72 business hours."
+            answer: "I will get back to you within 48–72 business hours."
         }
     ];
 
